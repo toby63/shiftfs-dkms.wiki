@@ -74,12 +74,12 @@ See [forum post by stgraber](https://discuss.linuxcontainers.org/t/trying-out-sh
 
 If you want to share a volume between isolated containers, shiftfs will also make that much easier.
 
-You add this key to your volume-configuration: 
+You add this key to your volume-configuration:    
 `security.shifted=true`
 
-Then you attach the volume to both containers:
-`lxc storage volume attach POOL-NAME VOLUME-NAME container1 DEVICENAME /PATH`
-`lxc storage volume attach POOL-NAME VOLUME-NAME container2 DEVICENAME /PATH`
+Then you attach the volume to both containers:   
+`lxc storage volume attach POOL-NAME VOLUME-NAME container1 DEVICENAME /PATH`   
+`lxc storage volume attach POOL-NAME VOLUME-NAME container2 DEVICENAME /PATH`   
 
 
 ***
