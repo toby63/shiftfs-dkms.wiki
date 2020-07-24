@@ -18,7 +18,10 @@ Note: All usecases apply to unpriviledged containers (because priviledged contai
 In general shiftfs provides faster uid/gid-shifting (which is used in unpriviledged containers), which will let the containers start faster.   
 Also with shiftfs the former method of remapping uids/gids can be avoided, which offers a possibly cleaner and more secure option.
 
-To enable shiftfs in LXD, follow these steps:
+**Note:** In some packages (for example the arch package) shiftfs is enabled by default,
+you can check whether it is enabled with `lxc info` (look for `shiftfs: "true"`).
+
+To enable shiftfs in LXD (in case you use the `snap` package), follow these steps:
    
 1. Stop all running containers.   
     
