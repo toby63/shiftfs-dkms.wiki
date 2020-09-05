@@ -21,7 +21,7 @@ Also with shiftfs the former method of remapping uids/gids can be avoided, which
 **Note:** In some packages (for example in **ArchLinux**) shiftfs is enabled by default,
 you can check whether it is enabled with `lxc info` (look for `shiftfs: "true"`).
 
-Enable shiftfs for LXD snap package: 
+Enable shiftfs for LXD **snap package**: 
    
 1. Stop all running containers.   
     
@@ -37,7 +37,7 @@ You can check if it is enabled, with:
 
 Now all new containers will use shiftfs.
 
-* Extra Step:   
+* Extra Step (applies to all packages):   
 Make existing containers use shiftfs:   
 (this is a trick shown by stgraber, you set the containers to priviledged and then back to unpriviledged)   
 
@@ -93,11 +93,11 @@ If you don’t want LXD to remap (the UIDs/GIDs of) your container when shiftfs 
 `security.protection.shift: "true"`   
 "Prevents the instance's filesystem from being uid/gid shifted on startup" (See also: [Instances - LXD Documentation](https://linuxcontainers.org/lxd/docs/master/instances) )
 
-Related error report: [Github Issue - Container Error after changing shiftfs](https://discuss.linuxcontainers.org/t/container-error-after-changing-shiftfs-false-true/8770)
+Related error report: [Official LXD Forum - Container Error after changing shiftfs](https://discuss.linuxcontainers.org/t/container-error-after-changing-shiftfs-false-true/8770)
 
 **Security Notes:**
 
-If you use shiftfs for disk devices it is possible for root- or sudo-users inside the container to set the uid on a file that can be used by unpriviledged users on the host to get root access on the host!   
+If you use shiftfs for disk devices it is possible for root- or sudo-users inside the container to set the uid on a file that can be used by unpriviledged users on the host to get root access on the host.      
 This is only a very specific case, but if the situation applies to you, you can find ways to prevent it below:
 
 Details: [Official LXD forum - "Trying out shiftfs"](https://discuss.linuxcontainers.org/t/trying-out-shiftfs/5155/48)
