@@ -87,6 +87,26 @@ Then you attach the volume to both containers:
 
 ***
 
+**Recommendations:**
+
+If you don’t want LXD to remap (the UIDs/GIDs of) your container when shiftfs is not available (for example because of a failed dkms update), you can apply the following config key to your container (profile):
+`security.protection.shift: "true"`
+"Prevents the instance's filesystem from being uid/gid shifted on startup" (See also: [Instances - LXD Documentation](https://linuxcontainers.org/lxd/docs/master/instances) )
+
+Related error report: [Github Issue - Container Error after changing shiftfs](https://discuss.linuxcontainers.org/t/container-error-after-changing-shiftfs-false-true/8770)
+
+**Security Notes:**
+
+If you use shiftfs for disk devices it is possible for root- or sudo-users inside the container to set the uid on a file that can be used by unpriviledged users on the host to get root access on the host!
+This is only a very specific case, but if the situation applies to you, you can find ways to prevent it below:
+
+Details: [Official LXD forum - "Trying out shiftfs"](https://discuss.linuxcontainers.org/t/trying-out-shiftfs/5155/48)
+How to prevent (comment 54): Add `nosuid,nodev` to the mount options of your disk device, see comment 54 for details in: [Official LXD Forum - "Trying out shiftfs"](https://discuss.linuxcontainers.org/t/trying-out-shiftfs/5155/54)
+
+
+
+***
+
 **Sources:**
 * https://discuss.linuxcontainers.org/t/trying-out-shiftfs/5155
 * https://lxd.readthedocs.io/en/latest/storage/#storage-volume-configuration
