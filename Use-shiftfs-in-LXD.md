@@ -1,4 +1,4 @@
-**Note: The following info might be outdated, as I no longer use LXD and LXD is now a Canonical Project.
+**Note: The following info might be outdated, as I no longer use LXD and LXD is now a Canonical Project.**
 
 **About LXD:**   
 LXD is a manager for containers.   
