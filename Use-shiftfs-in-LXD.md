@@ -1,3 +1,5 @@
+**Note: The following info might be outdated, as I no longer use LXD and LXD is now a Canonical Project.
+
 **About LXD:**   
 LXD is a manager for containers.   
 More info here: https://linuxcontainers.org/lxd/introduction/   
